@@ -253,6 +253,10 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "ZGrane-Grono-Info.plist";
+				INFOPLIST_KEY_LSApplicationCategoryType = "";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Aplikacja ZGrane Grono potrzebuje dostępu do aparatu, aby udostępnić funkcje aparatu w aplikacji webowej.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Aplikacja ZGrane Grono potrzebuje dostępu do lokalizacji, aby udostępnić funkcje lokalizacyjne.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -284,6 +288,10 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "ZGrane-Grono-Info.plist";
+				INFOPLIST_KEY_LSApplicationCategoryType = "";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Aplikacja ZGrane Grono potrzebuje dostępu do aparatu, aby udostępnić funkcje aparatu w aplikacji webowej.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Aplikacja ZGrane Grono potrzebuje dostępu do lokalizacji, aby udostępnić funkcje lokalizacyjne.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
