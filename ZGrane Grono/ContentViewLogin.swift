@@ -37,20 +37,21 @@ struct ContentViewLogin: View {
         NavigationView {
             VStack (
                 alignment: .center,
-                spacing: 20,
+                spacing: 10,
             ) {
                 Image("logo")
                     .scaledToFit()
                     .cornerRadius(20)
                 
-                Text("Zaloguj się aby móc korzystać z aplikacji mobilnej")
+                Text("Zaloguj się aby korzystać z aplikacji mobilnej")
                     .font(.title2)
+                    .multilineTextAlignment(TextAlignment.center)
                     .bold()
                 
                 
 
                 Image(systemName: "person.circle.fill")
-                    .font(.system(size: 90))
+                    .font(.system(size: 50))
                     .foregroundColor(Color("AccentColor"))
 
                 TextField("Login", text: $login)
@@ -73,15 +74,21 @@ struct ContentViewLogin: View {
                         Text("Zaloguj")
                             .frame(maxWidth: .infinity)
                     }
-                }
+                }	
                 .buttonStyle(.borderedProminent)
                 .tint(Color("AccentColor"))
+                .padding()
                 .disabled(login.isEmpty || password.isEmpty)
 
                 
                 Spacer()
                 
-                Text("Jeśli nie masz jeszcze konta w ZGRanym Gronie albo nie możesz się zalogować lub nie pamiętasz danych przejdź na stronę:\nhttps://zgranegrono.pl/logowanie")
+                VStack {
+                    Text("Jeśli nie masz jeszcze konta w ZGRanym Gronie albo nie możesz się zalogować lub nie pamiętasz danych przejdź na stronę:\nhttps://zgranegrono.pl/logowanie \n\nRegulamin  oraz polityka prywatności:\nhttps://zgranegrono.pl/")
+                    
+                    
+                    
+                }
                 
             }
             .padding()
