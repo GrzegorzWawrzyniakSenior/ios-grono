@@ -9,9 +9,17 @@ import SwiftUI
 
 @main
 struct ZGrane_GronoApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+
+    @AppStorage("isLoggedIn") private var isLoggedIn = false
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            if isLoggedIn {
+                ContentView()
+            } else {
+                ContentViewLogin(isLoggedIn: $isLoggedIn)
+            }
         }
     }
 }

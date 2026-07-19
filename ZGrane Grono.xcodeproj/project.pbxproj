@@ -6,6 +6,11 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		B2FBBCFF2FEA6975004568B9 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = B2FBBCFE2FEA6975004568B9 /* FirebaseCore */; };
+		B2FBBD012FEA6975004568B9 /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = B2FBBD002FEA6975004568B9 /* FirebaseMessaging */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		B2596DC22FBF59FC00A2AE6F /* ZGrane Grono.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "ZGrane Grono.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -23,6 +28,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B2FBBD012FEA6975004568B9 /* FirebaseMessaging in Frameworks */,
+				B2FBBCFF2FEA6975004568B9 /* FirebaseCore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -33,6 +40,7 @@
 			isa = PBXGroup;
 			children = (
 				B2596DC42FBF59FC00A2AE6F /* ZGrane Grono */,
+				B2FBBCFD2FEA694E004568B9 /* Frameworks */,
 				B2596DC32FBF59FC00A2AE6F /* Products */,
 			);
 			sourceTree = "<group>";
@@ -43,6 +51,13 @@
 				B2596DC22FBF59FC00A2AE6F /* ZGrane Grono.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		B2FBBCFD2FEA694E004568B9 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -65,6 +80,8 @@
 			);
 			name = "ZGrane Grono";
 			packageProductDependencies = (
+				B2FBBCFE2FEA6975004568B9 /* FirebaseCore */,
+				B2FBBD002FEA6975004568B9 /* FirebaseMessaging */,
 			);
 			productName = "ZGrane Grono";
 			productReference = B2596DC22FBF59FC00A2AE6F /* ZGrane Grono.app */;
@@ -94,6 +111,9 @@
 			);
 			mainGroup = B2596DB92FBF59FC00A2AE6F;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				B2FBBCFC2FEA651E004568B9 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = B2596DC32FBF59FC00A2AE6F /* Products */;
 			projectDirPath = "";
@@ -249,6 +269,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "ZGrane Grono/ZGrane GronoRelease.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
@@ -284,6 +305,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "ZGrane Grono/ZGrane GronoRelease.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
@@ -336,6 +358,30 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		B2FBBCFC2FEA651E004568B9 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.15.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		B2FBBCFE2FEA6975004568B9 /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = B2FBBCFC2FEA651E004568B9 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		B2FBBD002FEA6975004568B9 /* FirebaseMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = B2FBBCFC2FEA651E004568B9 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseMessaging;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = B2596DBA2FBF59FC00A2AE6F /* Project object */;
 }
