@@ -55,14 +55,37 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
 
             print("Installation ID: \(installationID)")
             print("FCM Token: \(fcmToken)")
+            
 
             // Send both values to the backend API here
-            // Example payload:
-            // {
-            //   "installationId": installationID,
-            //   "fcmToken": fcmToken,
-            //   "platform": "ios"
-            // }
+            let url = URL(string: "https://zgranegrono.pl/api/mobile/register")!
+            var request = URLRequest(url: url)
+            request.httpMethod = "POST"
+            request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+            request.setValue("application/json", forHTTPHeaderField: "accept")
+            let payload: [String: String] = [
+                "device_id": installationID,
+                "fsm": fcmToken
+            ]
+            do {
+                request.httpBody = try JSONSerialization.data(withJSONObject: payload, options: [])
+            } catch {
+                print("Failed to encode registration payload: \(error.localizedDescription)")
+                return
+            }
+            let task = URLSession.shared.dataTask(with: request) { data, response, error in
+                if let error {
+                    print("Registration POST failed: \(error.localizedDescription)")
+                    return
+                }
+                if let httpResponse = response as? HTTPURLResponse {
+                    print("Registration POST HTTP status: \(httpResponse.statusCode)")
+                }
+                if let data, let responseString = String(data: data, encoding: .utf8) {
+                    print("Registration POST response: \(responseString)")
+                }
+            }
+            task.resume()
         }
     }
 

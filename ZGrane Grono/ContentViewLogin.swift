@@ -25,6 +25,10 @@ struct ContentViewLogin: View {
     
     @Binding var isLoggedIn: Bool
     
+    
+    @AppStorage("accessToken") private var accessToken = ""
+    @AppStorage("userRole") private var userRole = ""
+
     @State private var login = ""
     @State private var password = ""
     @State private var isLoading = false
@@ -39,9 +43,7 @@ struct ContentViewLogin: View {
                 alignment: .center,
                 spacing: 10,
             ) {
-                Image("logo")
-                    .scaledToFit()
-                    .cornerRadius(20)
+                HeaderView()
                 
                 Text("Zaloguj się aby korzystać z aplikacji mobilnej")
                     .font(.title2)
@@ -71,7 +73,7 @@ struct ContentViewLogin: View {
                     if isLoading {
                         ProgressView()
                     } else {
-                        Text("Zaloguj")
+                        Label("Zaloguj", systemImage: "arrow.up")
                             .frame(maxWidth: .infinity)
                     }
                 }	
@@ -84,7 +86,7 @@ struct ContentViewLogin: View {
                 Spacer()
                 
                 VStack {
-                    Text("Jeśli nie masz jeszcze konta w ZGRanym Gronie albo nie możesz się zalogować lub nie pamiętasz danych przejdź na stronę:\nhttps://zgranegrono.pl/logowanie \n\nRegulamin  oraz polityka prywatności:\nhttps://zgranegrono.pl/")
+                    Text("Jeśli nie masz jeszcze konta w ZGRanym Gronie albo nie możesz się zalogować lub nie pamiętasz danych, przejdź na stronę:\nhttps://zgranegrono.pl/logowanie \n\nRegulamin  oraz polityka prywatności:\nhttps://zgranegrono.pl/")
                     
                     
                     
@@ -127,9 +129,33 @@ struct ContentViewLogin: View {
 
         URLSession.shared.dataTask(with: request) { data, response, error in
 
-            
             if let error = error {
                 print("Request error: \(error.localizedDescription)")
+
+                DispatchQueue.main.async {
+                    isLoading = false
+
+                    if let urlError = error as? URLError {
+                        let offlineCodes: Set<URLError.Code> = [
+                            .notConnectedToInternet,
+                            .networkConnectionLost,
+                            .cannotFindHost,
+                            .cannotConnectToHost,
+                            .dnsLookupFailed,
+                            .timedOut
+                        ]
+
+                        if offlineCodes.contains(urlError.code) {
+                            errorMessage = "Logowanie nie jest możliwe. Brak dostępu do sieci."
+                        } else {
+                            errorMessage = "Wystąpił błąd połączenia. Spróbuj ponownie."
+                        }
+                    } else {
+                        errorMessage = "Wystąpił błąd połączenia. Spróbuj ponownie."
+                    }
+
+                    showError = true
+                }
                 return
             }
 
@@ -144,6 +170,25 @@ struct ContentViewLogin: View {
 
             DispatchQueue.main.async {
                 if statusCode == 200 {
+                    
+                    do {
+                        let loginResponse = try JSONDecoder().decode(LoginSuccess.self, from: data)
+
+                        accessToken = loginResponse.access_token
+                        userRole = loginResponse.role
+                        isLoggedIn = true
+
+                        print("✅ Success")
+                        print("Token: \(accessToken)")
+                        print("Role: \(userRole)")
+
+                    } catch {
+                        errorMessage = "Invalid server response."
+                        showError = true
+                    }
+                    
+                    
+                    
                     isLoading = false
                     print("✅ Success")
                     
@@ -174,9 +219,7 @@ struct ContentViewLogin: View {
 
 #Preview {
     ContentViewLogin(isLoggedIn: .constant(false))
+        .preferredColorScheme(.light)
 }
 
-#Preview {
-    ContentViewLogin(isLoggedIn: .constant(false))
-}
 

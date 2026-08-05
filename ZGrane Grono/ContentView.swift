@@ -21,9 +21,8 @@ struct ContentView: View {
 
             AppWebView(url: pwaURL)
                 .ignoresSafeArea(edges: .bottom)
-
         }
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(.light)
         .onAppear(perform: startObservingPushRegistrationUpdates)
         .onDisappear(perform: stopObservingPushRegistrationUpdates)
     }
@@ -87,7 +86,6 @@ struct AppWebView: UIViewRepresentable {
 
         let webView = WKWebView(frame: .zero, configuration: configuration)
         context.coordinator.webView = webView
-        context.coordinator.startObservingPushRegistrationUpdates()
         webView.uiDelegate = context.coordinator
         webView.navigationDelegate = context.coordinator
         webView.allowsBackForwardNavigationGestures = true
@@ -115,18 +113,6 @@ struct AppWebView: UIViewRepresentable {
             }
         }
 
-        func startObservingPushRegistrationUpdates() {
-            guard pushRegistrationObserver == nil else { return }
-
-            pushRegistrationObserver = NotificationCenter.default.addObserver(
-                forName: PushRegistrationStore.didUpdateNotification,
-                object: nil,
-                queue: .main
-            ) { [weak self] _ in
-                guard let webView = self?.webView else { return }
-                self?.publishPushRegistration(to: webView)
-            }
-        }
 
         func requestCameraAccessIfConfigured() {
             guard Bundle.main.object(forInfoDictionaryKey: "NSCameraUsageDescription") != nil else { return }
@@ -148,9 +134,6 @@ struct AppWebView: UIViewRepresentable {
             }
         }
 
-        func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
-            publishPushRegistration(to: webView)
-        }
 
         func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
             guard
@@ -172,11 +155,6 @@ struct AppWebView: UIViewRepresentable {
             else {
                 return
             }
-        }
-
-        private func publishPushRegistration(to webView: WKWebView) {
-            guard let payload = pushRegistrationPayloadJSON() else { return }
-            webView.evaluateJavaScript("window.ZGraneGronoNative?._publishPushRegistration(\(payload));")
         }
 
         private func pushRegistrationPayloadJSON() -> String? {
